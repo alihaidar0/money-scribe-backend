@@ -17,7 +17,7 @@ dependencies = [
     "gunicorn>=27.0.1",
     "psycopg[binary,pool]>=3.3.9",
     "pyjwt>=2.15.1",
-    "redis>=8.1.0",
+    "redis>=8.2.0",
     "whitenoise>=6.12.0",
 ]
 
@@ -28,7 +28,7 @@ dev = [
     "factory-boy>=3.3.3",
     "faker>=40.63.0",
     "flower>=2.2.0",
-    "ipython>=9.18.1",
+    "ipython>=9.19.1",
     "mypy>=2.4.1",
     "pip-audit>=2.10.1",
     "pytest>=9.1.1",
