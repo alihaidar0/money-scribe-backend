@@ -60,13 +60,13 @@ repos:
 
   # Keeps uv.lock in sync whenever pyproject.toml changes.
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.9
+    rev: 0.13.10
     hooks:
       - id: uv-lock
 
   # Schema-validates the workflow and Dependabot files before they reach CI.
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.39.0
+    rev: 0.40.0
     hooks:
       - id: check-github-workflows
       - id: check-dependabot
@@ -76,7 +76,7 @@ repos:
   # Not here: `docker compose config` (needs Docker, which the dev container does not have) and the online audits
   # of zizmor (they need a GitHub token), so a green commit is not a promise that Lint passes: CI stays the gate.
   - repo: https://github.com/streetsidesoftware/cspell-cli
-    rev: v10.4.1
+    rev: v10.5.0
     hooks:
       - id: cspell
 
