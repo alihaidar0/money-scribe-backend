@@ -34,7 +34,7 @@ x-dev-image: &dev-image
   # on), after which the toolchain only changes through a reviewed Dependabot
   # pull request. Keep this a literal line (no ${VAR}) so Dependabot's
   # docker-compose ecosystem can read it.
-  image: alihaidar199527/django-devcontainer:python-3.15.2.6@sha256:5241bbc976c496fd7f5033d15869a213cfa4a28b7cfb11fe26a6e1b005d054b9
+  image: alihaidar199527/django-devcontainer:python-3.15.2.9@sha256:c979bae9673c913a1f1717bef0b1ad8bf2c88f3e9c5bcec432e9a88f7af72a9d
   # tini as PID 1: forwards signals and reaps zombies, so `docker compose stop`
   # is instant instead of waiting 10 s for `sleep infinity`.
   init: true
