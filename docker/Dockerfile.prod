@@ -55,9 +55,10 @@ RUN SECRET_KEY=collectstatic-only \
 # ═════════════════════════════ runtime ═════════════════════════════
 FROM base AS runtime
 
-# Upgrade the packages of the base image first: a Debian security fix (such as DSA-6613-1 for zlib) reaches the
-# runtime image on the next build instead of waiting for the upstream base image to be rebuilt.
+# Each workflow attempt changes this argument so the next RUN checks for Debian
+# security updates even when the base image is unchanged. Keep it out of the builder.
 # libpq5: runtime client library for psycopg (tiny; harmless with psycopg[binary]).
+ARG APT_REFRESH
 RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && apt-get install -y --no-install-recommends libpq5 \
