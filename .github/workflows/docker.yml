@@ -141,6 +141,7 @@ jobs:
       # The commit goes into the image (APP_RELEASE), so that /healthz can say which build is running.
       build-args: |
         GIT_SHA=${{ github.sha }}
+        APT_REFRESH=${{ github.run_id }}-${{ github.run_attempt }}
       meta-tags: |
         type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
         type=raw,value=staging,enable=${{ github.ref == 'refs/heads/develop' }}

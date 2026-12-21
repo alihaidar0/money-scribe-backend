@@ -427,6 +427,8 @@ jobs:
           load: true
           push: false
           tags: project:ci
+          build-args: |
+            APT_REFRESH=${{ github.run_id }}-${{ github.run_attempt }}
           cache-from: type=gha,scope=prod-image
           cache-to: type=gha,scope=prod-image,mode=max
 
