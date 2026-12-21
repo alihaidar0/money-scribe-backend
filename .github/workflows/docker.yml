@@ -117,7 +117,7 @@ jobs:
     name: Publish
     needs: ready
     if: needs.ready.outputs.ready == 'true'
-    uses: docker/github-builder/.github/workflows/build.yml@a31d2311da4d55e21b978c1c52bab82ba97d51ee # v1.19.0
+    uses: docker/github-builder/.github/workflows/build.yml@484676bccc2a2e573625b1b506d935e1224ee334 # v1.21.0
     permissions:
       contents: read
       id-token: write   # keyless (Sigstore) signing of the provenance attestation
@@ -141,6 +141,7 @@ jobs:
       # The commit goes into the image (APP_RELEASE), so that /healthz can say which build is running.
       build-args: |
         GIT_SHA=${{ github.sha }}
+        APT_REFRESH=${{ github.run_id }}-${{ github.run_attempt }}
       meta-tags: |
         type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
         type=raw,value=staging,enable=${{ github.ref == 'refs/heads/develop' }}
@@ -181,7 +182,7 @@ jobs:
           exit-code: "0"
 
       - name: Upload Trivy results to Security tab
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: trivy-results.sarif
 

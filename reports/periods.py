@@ -11,7 +11,6 @@ import datetime
 from dataclasses import dataclass
 
 from django.db.models import Case, IntegerField, Value, When
-from django.db.models.expressions import Combinable
 
 from common.enums import PaymentMode
 from common.money import Currency
@@ -31,7 +30,7 @@ class MonthPeriod:
     last_day: datetime.date
     second_start: datetime.date  # the first day of the second part
 
-    def half(self, field: str = "date") -> Combinable:
+    def half(self, field: str = "date") -> Case:
         """An expression that is 1 for a day of the first part and 2 for a day of the second."""
         return Case(
             When(**{f"{field}__lt": self.second_start}, then=Value(FIRST)),
